@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rekap Temuan - Field Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e0e2ec",
+                    "surface-tint": "#005bc0",
+                    "surface-dim": "#d8d9e3",
+                    "inverse-primary": "#adc7ff",
+                    "error": "#ba1a1a",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#2e1500",
+                    "inverse-on-surface": "#eff0fa",
+                    "surface-container-high": "#e6e8f2",
+                    "outline": "#727785",
+                    "tertiary-fixed-dim": "#ffb77b",
+                    "on-surface": "#191c23",
+                    "on-primary-fixed": "#001a41",
+                    "inverse-surface": "#2d3038",
+                    "tertiary-fixed": "#ffdcc2",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#ffffff",
+                    "tertiary-container": "#b36200",
+                    "secondary": "#4c616c",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#8f4d00",
+                    "surface-container-highest": "#e0e2ec",
+                    "outline-variant": "#c1c6d6",
+                    "surface-container": "#ecedf7",
+                    "primary-fixed-dim": "#adc7ff",
+                    "surface-container-low": "#f2f3fd",
+                    "surface-bright": "#f9f9ff",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b4cad6",
+                    "background": "#f9f9ff",
+                    "primary-fixed": "#d8e2ff",
+                    "primary": "#005bbf",
+                    "on-background": "#191c23",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#414754",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#ffffff",
+                    "primary-container": "#1a73e8",
+                    "secondary-fixed": "#cfe6f2",
+                    "secondary-container": "#cfe6f2",
+                    "on-secondary-fixed": "#071e27",
+                    "on-tertiary-fixed-variant": "#6d3a00",
+                    "on-secondary-fixed-variant": "#354a53",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#526772",
+                    "on-primary-fixed-variant": "#004493"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/85 dark:bg-slate-900/85 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 py-3 no-border tonal-shift bg-slate-100 dark:bg-slate-800/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400" data-icon="explore">explore</span>
+<h1 class="text-lg font-black tracking-tighter text-blue-700 dark:text-blue-400 font-['Inter']">Field Explorer</h1>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high ring-2 ring-surface">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional male engineer wearing a light blue shirt in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUeR5uDXnftaifPXD2qyMAtmbL3fRzyleTJ7uauQ-yaSqEzw82VayPLmJVUSo6SNkZIU10NUk7FRQNgIkwkya5EueEX4OPBeuZJWNY6MyshH994_DFB6-8uzyeB9gmA-jaz8NrmguI-0fLHetLpZ75wXF4BVndYbf97Dn2OXCxVzJNYyqE1BPr5cNLOZo_j3reo9AH0wQwC91h19_Znf3UTrzkvOnsxj3seR0NP91EBogaG8EDI8K0dMmxoXKFbZsAHOsm8q38GkI"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-20 pb-24 px-4 max-w-2xl mx-auto">
+<!-- Header Section -->
+<div class="mb-8 mt-4">
+<h2 class="text-3xl font-bold tracking-tight text-on-surface" style="">Rekap Temuan</h2>
+<p class="text-on-surface-variant text-sm mt-1" style="">Summary of field inspections and progress</p>
+</div>
+<!-- Filter Chips (Intentional Asymmetry) -->
+<div class="flex gap-2 mb-6 overflow-x-auto no-scrollbar pb-2">
+<button class="px-5 py-2 bg-primary-container text-on-primary rounded-full text-sm font-semibold whitespace-nowrap" style="">All Reports</button>
+<button class="px-5 py-2 bg-surface-container text-on-surface-variant rounded-full text-sm font-medium whitespace-nowrap hover:bg-surface-container-high transition-colors" style="">Pending</button>
+<button class="px-5 py-2 bg-surface-container text-on-surface-variant rounded-full text-sm font-medium whitespace-nowrap hover:bg-surface-container-high transition-colors" style="">In Progress</button>
+<button class="px-5 py-2 bg-surface-container text-on-surface-variant rounded-full text-sm font-medium whitespace-nowrap hover:bg-surface-container-high transition-colors" style="">Completed</button>
+</div>
+<!-- Findings List -->
+<div class="space-y-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.01] shadow-[0_12px_32px_rgba(25,28,35,0.06)] group">
+<div class="flex flex-row p-3 gap-3">
+<div class="flex-1 relative">
+<img class="w-full h-40 object-cover rounded-lg" data-alt="close-up of overgrown weeds and tall grass in a construction site area with dirt ground" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6diU0w_ornVvvpQssrNkGnl9cMjLSRl49N76lBs0Ongi9FEJX1yZBPNnyDaBJO0YCfOA715fh2QTBp6MITXy1IXlIh6aQjl1QzISnNHoEL4QGv02oLBEk9Tz0YXYXusmVU_CMOxi1qzO2CreoNaAmTBugRgu7Kn8Wr3WRke9Ks7wvk0t82IbW9F8vsRAngrM1unepW3LYlMb3hvnIknh88z9yTanY6GWs-TsXgO4mKlcH_UuLdc_asuahFC9juey5Un-EMQ6H_D8" style=""/>
+<span class="absolute bottom-2 left-2 bg-on-surface/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded font-bold tracking-wider" style="">SEBELUM</span>
+</div>
+<div class="flex-1 relative">
+<img class="w-full h-40 object-cover rounded-lg" data-alt="clean construction site ground with visible earth and no weeds after manual clearing in bright daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw_p9DvEEJa37-mNUOcb3RoaV_Om6vbaa-iCnVD16EXc8DGRprxhM3t5jx-KBRcPXOJtguLcvZZU-oytA8Bqhm33kIa_6Usf50Myuo1rr2Wbf2wBwVdtIRS6sVTAzWAdwmPnXXVLSd3FQvUwJFkRwrVh_t29Z5FNFgGlud9RpLvgVZjOsYwsGanMSI-Za0xxR0ERfWDng8MBUVua7PpdYG93GXl_vjnf642FOSSj_HWIh11n4NiAGeoe5MshFbxtavfNVYB9SeJdM" style=""/>
+<span class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded font-bold tracking-wider" style="">SESUDAH</span>
+</div>
+</div>
+<div class="px-5 pb-5 pt-2">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded uppercase tracking-widest" style="">Report ID: #R-2041</span>
+<h3 class="text-xl font-bold mt-1 text-on-surface" style="">Blok Q32</h3>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-fixed text-[11px] font-bold px-3 py-1 rounded-full" style="">IN PROGRESS</span>
+</div>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6">
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider" style="">Temuan</span>
+<span class="text-sm font-medium text-on-surface mt-0.5" style="">Lalang</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider" style="">Inspector</span>
+<span class="text-sm font-medium text-on-surface mt-0.5" style="">Andi Pratama</span>
+</div>
+<div class="col-span-2 bg-surface-container-low p-3 rounded-lg">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider block mb-1" style="">Action Plan</span>
+<p class="text-sm text-on-surface font-medium leading-relaxed" style="">Pembersihan manual menggunakan arit dan pembersihan sisa akar di area parit.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.01] shadow-[0_12px_32px_rgba(25,28,35,0.06)]">
+<div class="flex flex-row p-3 gap-3">
+<div class="flex-1 relative">
+<img class="w-full h-40 object-cover rounded-lg" data-alt="pile of debris and waste materials on a grassy field in overcast lighting before cleanup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIBJQ1NZfLmGqwM-SJJ55nByHALVItrpnFjO9DNTARXiKymDxDfqfVQOrNEqIakXV4dgBkVZeWWzr9uTY7R0qG_sMAa_uNHSM4yum4GW3xBtfNzmE4_IBZI99RuCuECtxhqs81OgEaWuw6XCFdmEbrzJw2BH7fCoaBp8_CLg7UQC435y5JYmVkMsZbEYMNtUSpZ4oc_dYib6lao2mAVus0064PjZ54loW35y8EeI6Briu6Bz-iM1ih7BFsDbPrHCi2g7he78co9pc" style=""/>
+<span class="absolute bottom-2 left-2 bg-on-surface/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded font-bold tracking-wider" style="">SEBELUM</span>
+</div>
+<div class="flex-1 relative">
+<img class="w-full h-40 object-cover rounded-lg" data-alt="pristine green field area after waste removal with clear skies and organized landscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIaLK9ixgCxoXLgt2fJoqH1IcJ5oFIvfrtYhcVMUeGvkHNYuXhkWvmTTSGX2uSBdoF6E2tGu6nhg--6enFszg34woqjdkaAB7rfitHQzvDhe-MHvE80EagPCa4xtyCZr2KJCeGrhj-at4SbBB9DSsp67fIwXY_Q1kzDUsTDXohkXzTrQJBMaEmBOREpmA-FaGP5QQ33dYY7vy8KlrnOpiX4yZuUNQ2T7F_2x0WY9uYuX74Hu0kT-HbFoa-HSkRdRO39J24kRDB4BY" style=""/>
+<span class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded font-bold tracking-wider" style="">SESUDAH</span>
+</div>
+</div>
+<div class="px-5 pb-5 pt-2">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded uppercase tracking-widest" style="">Report ID: #R-2038</span>
+<h3 class="text-xl font-bold mt-1 text-on-surface" style="">Blok B15</h3>
+</div>
+<span class="bg-green-100 text-green-800 text-[11px] font-bold px-3 py-1 rounded-full" style="">COMPLETED</span>
+</div>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6">
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider" style="">Temuan</span>
+<span class="text-sm font-medium text-on-surface mt-0.5" style="">Tumpukan Sampah</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider" style="">Inspector</span>
+<span class="text-sm font-medium text-on-surface mt-0.5" style="">Budi Setiadi</span>
+</div>
+<div class="col-span-2 bg-surface-container-low p-3 rounded-lg">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider block mb-1" style="">Action Plan</span>
+<p class="text-sm text-on-surface font-medium leading-relaxed" style="">Pengangkutan sampah menggunakan dump truck dan sterilisasi area dengan kapur.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 (Empty State Mockup / Minimal) -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.01] shadow-[0_12px_32px_rgba(25,28,35,0.06)] opacity-90 border-dashed border-2 border-surface-container-high border-0">
+<div class="flex flex-row p-3 gap-3">
+<div class="flex-1 relative">
+<img class="w-full h-40 object-cover rounded-lg filter grayscale" data-alt="cracked asphalt road in a rural area showing signs of damage before repair work starts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu0jecx-WVTpVjLyublQO1asHhi15OZIsgy9p77ZwLgNJY3oEo5N6LSLTYoVJeiJ-zeZzZClNGRaoOoi8t1qPKvr73RoEGXzka8MnevPtA3swI9RexwrqTN_rx9HkRKwfq0BIJf4H-29WL4jQzjntzBouEi19f8u1om6jBgoXEH_erY02ZeRH1s2erWjKcg2h3NVH6-SwOkVBlxcQOPwpgWW-dMgUCbKZhCj1QjMAL0DaJ-CaL1sdIT4lRv95oz3FGGSZ2adtpdRw" style=""/>
+<span class="absolute bottom-2 left-2 bg-on-surface/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded font-bold tracking-wider" style="">SEBELUM</span>
+</div>
+<div class="flex-1 relative bg-surface-container flex items-center justify-center rounded-lg border-2 border-dashed border-outline-variant">
+<div class="flex flex-col items-center opacity-40">
+<span class="material-symbols-outlined text-3xl" style="">image</span>
+<span class="text-[10px] font-bold mt-1 uppercase tracking-tighter" style="">Awaiting Photo</span>
+</div>
+</div>
+</div>
+<div class="px-5 pb-5 pt-2">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded uppercase tracking-widest" style="">Report ID: #R-2045</span>
+<h3 class="text-xl font-bold mt-1 text-on-surface" style="">Blok M04</h3>
+</div>
+<span class="bg-error-container text-on-error-container text-[11px] font-bold px-3 py-1 rounded-full" style="">OPEN</span>
+</div>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6">
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider" style="">Temuan</span>
+<span class="text-sm font-medium text-on-surface mt-0.5" style="">Jalan Berlubang</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider" style="">Inspector</span>
+<span class="text-sm font-medium text-on-surface mt-0.5" style="">Siti Aminah</span>
+</div>
+<div class="col-span-2 bg-surface-container-low p-3 rounded-lg">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider block mb-1" style="">Action Plan</span>
+<p class="text-sm text-on-surface font-medium leading-relaxed" style="">Pengurukan dengan sirtu dan pemadatan menggunakan vibratory roller manual.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-2xl z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 px-4 py-1 active:scale-95 transition-transform duration-150" href="#" style="">
+<span class="material-symbols-outlined mb-1" data-icon="map" style="">map</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider" style="">Maps</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-50 text-blue-700 rounded-xl px-6 py-2 active:scale-95 transition-transform duration-150" href="#" style="">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="add_circle" style='font-variation-settings: "FILL" 1;'>add_circle</span>
+<span class="font-['Inter'] text-[11px] font-bold uppercase tracking-wider" style="">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-4 py-1 active:scale-95 transition-transform duration-150" href="#" style="">
+<span class="material-symbols-outlined mb-1" data-icon="settings" style="">settings</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider" style="">Settings</span>
+</a>
+</nav>
+</body></html>

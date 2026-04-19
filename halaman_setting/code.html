@@ -1,0 +1,266 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Settings - Field Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c1c6d6",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2d3038",
+                    "on-secondary-container": "#526772",
+                    "on-tertiary-container": "#ffffff",
+                    "surface-dim": "#d8d9e3",
+                    "surface-bright": "#f9f9ff",
+                    "inverse-primary": "#adc7ff",
+                    "tertiary-fixed": "#ffdcc2",
+                    "on-primary-fixed": "#001a41",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb77b",
+                    "on-background": "#191c23",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#414754",
+                    "tertiary-container": "#b36200",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#004493",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#ffffff",
+                    "surface-variant": "#e0e2ec",
+                    "inverse-on-surface": "#eff0fa",
+                    "surface": "#f9f9ff",
+                    "primary-fixed-dim": "#adc7ff",
+                    "surface-tint": "#005bc0",
+                    "surface-container-high": "#e6e8f2",
+                    "on-tertiary-fixed": "#2e1500",
+                    "tertiary": "#8f4d00",
+                    "secondary-fixed-dim": "#b4cad6",
+                    "secondary": "#4c616c",
+                    "primary-fixed": "#d8e2ff",
+                    "outline": "#727785",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f3fd",
+                    "secondary-fixed": "#cfe6f2",
+                    "on-tertiary-fixed-variant": "#6d3a00",
+                    "primary": "#005bbf",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#071e27",
+                    "surface-container-highest": "#e0e2ec",
+                    "on-secondary-fixed-variant": "#354a53",
+                    "on-surface": "#191c23",
+                    "secondary-container": "#cfe6f2",
+                    "surface-container": "#ecedf7",
+                    "primary-container": "#1a73e8",
+                    "background": "#f9f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/85 backdrop-blur-md shadow-sm flex justify-between items-center px-6 py-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-700" data-icon="explore" style="">explore</span>
+<h1 class="text-lg font-black tracking-tighter text-blue-700" style="">Field Explorer</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a male field engineer in high-visibility gear with a clear blue sky background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyCqSvcrAtkiKECtnkaBh-tR_Pfa0y40T8ny60BvQLIZpqtZEYvm1pd-mwjcjg2OfnW3QkAEJxCqi5liigSPvZ81XKbajkqCySF6JPB_5SzO20BLbAZadGjw8Mt24eUXe4bDLHmAhqEUuqF7Ya3T_c-YCwoggvQH59hr0uDc6C76BCWynMGFluW6RhIpP7IVT4XFiGFFzFbt22MdFD5YZ_jQmXfG9gBt__34JPWwilkGWz2uxxFRomTrVgBZISDKBeTrEWZav-9o8" style="">
+</div>
+</header>
+<main class="pt-20 pb-28 px-4 max-w-2xl mx-auto space-y-6">
+<!-- Page Title -->
+<div class="px-2 mb-8">
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface" style="">Settings</h2>
+<p class="text-on-surface-variant text-sm mt-1" style="">Configure your workspace and profile</p>
+</div>
+<!-- Section: User Profile -->
+<section class="space-y-3">
+<h3 class="px-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant/70" style="">User Profile</h3>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors group">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="person" style="">person</span>
+</div>
+<div class="flex-1">
+<label class="block text-[10px] font-bold uppercase tracking-wider text-on-surface-variant" style="">Display Name</label>
+<p class="text-on-surface font-semibold" style="">Ahmad Sulaiman</p>
+</div>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container transition-all" style="">
+<span class="material-symbols-outlined text-sm" data-icon="edit" style="">edit</span>
+</button>
+</div>
+<div class="p-4 flex items-center gap-4 border-t border-surface-variant/30 hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="mail" style="">mail</span>
+</div>
+<div class="flex-1">
+<label class="block text-[10px] font-bold uppercase tracking-wider text-on-surface-variant" style="">Email Address</label>
+<p class="text-on-surface font-semibold" style="">ahmad.s@fieldexplorer.io</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Data Management -->
+<section class="space-y-3">
+<h3 class="px-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant/70" style="">Data Management</h3>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 text-center space-y-4">
+<div class="mx-auto w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="cloud_upload" style="">cloud_upload</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface" style="">Upload Data Blok</h4>
+<p class="text-sm text-on-surface-variant max-w-[240px] mx-auto mt-1" style="">Import shapefiles or survey data blocks for offline field navigation.</p>
+</div>
+<button class="w-full py-3 px-4 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-md" style="">
+<span class="material-symbols-outlined" data-icon="upload" style="">upload</span>
+<span class="" style="">Upload Dataset</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="storage" style="">storage</span>
+<span class="text-xs font-semibold text-on-surface-variant" style="">Storage used: 1.2 GB / 5 GB</span>
+</div>
+<div class="w-24 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[24%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Configuration -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant/70" style="">Kriteria</h3>
+<button class="text-[10px] font-black text-primary uppercase tracking-tighter hover:underline" style="">Add New</button>
+</div>
+<div class="space-y-2">
+<!-- Criteria Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center gap-4 hover:scale-[1.01] transition-transform">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined" data-icon="rule" style="">rule</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface leading-tight" style="">Kriteria Temuan: Vegetasi</h4>
+<p class="text-xs text-on-surface-variant" style="">Density &gt; 80%, Height &gt; 2m</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="chevron_right" style="">chevron_right</span>
+</div>
+<!-- Criteria Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center gap-4 hover:scale-[1.01] transition-transform">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="water_drop" style="">water_drop</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface leading-tight" style="">Kriteria Temuan: Hidrologi</h4>
+<p class="text-xs text-on-surface-variant" style="">Flow rate, turbidity index</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="chevron_right" style="">chevron_right</span>
+</div>
+<!-- Criteria Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center gap-4 hover:scale-[1.01] transition-transform">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" data-icon="warning" style="">warning</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface leading-tight" style="">Kriteria Temuan: Hazard</h4>
+<p class="text-xs text-on-surface-variant" style="">Slope &gt; 45°, Soil instability</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="chevron_right" style="">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Utility Settings -->
+<!-- Section: Data Actions -->
+<section class="space-y-3 pt-2">
+<h3 class="px-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant/70" style="">Data Actions</h3>
+<div class="space-y-2">
+<!-- Data Action 1: Lihat Rekap Temuan -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center gap-4 hover:scale-[1.01] transition-transform cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="assessment" style="">assessment</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface leading-tight" style="">Lihat Rekap Temuan</h4>
+<p class="text-xs text-on-surface-variant" style="">Review summary of all findings</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="chevron_right" style="">chevron_right</span>
+</div>
+<!-- Data Action 2: Export Data Temuan -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center gap-4 hover:scale-[1.01] transition-transform cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="share" style="">share</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface leading-tight" style="">Export Data Temuan</h4>
+<p class="text-xs text-on-surface-variant" style="">Share reports to other applications</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="chevron_right" style="">chevron_right</span>
+</div>
+</div>
+</section><section class="pt-4 space-y-2">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl text-on-surface-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="dark_mode" style="">dark_mode</span>
+<span class="text-sm font-semibold" style="">Dark Mode</span>
+</div>
+<div class="w-10 h-5 bg-surface-variant rounded-full relative p-0.5">
+<div class="w-4 h-4 bg-white rounded-full shadow-sm"></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-between p-4 bg-error-container/20 rounded-xl text-error group" style="">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="logout" style="">logout</span>
+<span class="text-sm font-bold" style="">Sign Out</span>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward" style="">arrow_forward</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-6 bg-white/90 backdrop-blur-xl rounded-t-2xl z-50 shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:text-blue-600 transition-transform active:scale-90 duration-150" href="#" style="">
+<span class="material-symbols-outlined mb-1" data-icon="map" style="">map</span>
+<span class="font-['Inter'] text-[11px] font-bold uppercase tracking-wider" style="">Maps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 hover:text-blue-600 transition-transform active:scale-90 duration-150" href="#" style="">
+<span class="material-symbols-outlined mb-1" data-icon="add_circle" style="">add_circle</span>
+<span class="font-['Inter'] text-[11px] font-bold uppercase tracking-wider" style="">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-50 text-blue-700 rounded-xl px-6 py-2 transition-transform active:scale-90 duration-150" href="#" style="">
+<span class="material-symbols-outlined mb-1" data-icon="settings" style="font-variation-settings: &quot;FILL&quot; 1;">settings</span>
+<span class="font-['Inter'] text-[11px] font-bold uppercase tracking-wider" style="">Settings</span>
+</a>
+</nav>
+</body></html>
